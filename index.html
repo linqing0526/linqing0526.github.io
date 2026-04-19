@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>资源指引</title>
+  <style>body{font:16px "Microsoft YaHei";max-width:500px;margin:40px auto;text-align:center;}</style>
+</head>
+<body>
+  <h1 id="title">加载中...</h1>
+  <div id="link"></div>
+
+  <script>
+    const q = new URLSearchParams(location.search).get('title');
+    if (!q) {
+      document.getElementById('title').textContent = '❌ 参数缺失';
+      document.getElementById('link').innerHTML = '<p>请通过 ?title=作品名 访问</p>';
+    } else {
+      const title = decodeURIComponent(q);
+      document.getElementById('title').textContent = `《${title}》`;
+      
+      // ✅ 示例：2个作品链接（你后续替换为64个）
+      const links = {
+        '仙逆': 'https://pan.baidu.com/s/1j7YRJ6DwuVkQ97QudhHpWw?pwd=8888'
+      };
+
+      if (links[title]) {
+        document.getElementById('link').innerHTML = `
+          <p>✅ 资源已就绪</p>
+          <a href="${links[title]}" target="_blank" 
+             style="display:inline-block;background:#27ae60;color:white;padding:12px 24px;margin-top:16px;text-decoration:none;border-radius:6px;">
+            🔗 点击获取网盘链接
+          </a>
+        `;
+      } else {
+        document.getElementById('link').innerHTML = `<p>⚠️ 未找到《${title}》</p>`;
+      }
+    }
+  </script>
+</body>
+</html>
